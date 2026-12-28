@@ -13,7 +13,9 @@
     "db:push": "drizzle-kit generate && drizzle-kit migrate",
     "db:migrate": "drizzle-kit migrate",
     "dev:static": "vite --host 0.0.0.0 --port ${PORT:-3000} --strictPort",
-    "build:static": "vite build"
+    "build:static": "vite build",
+    "build:cf": "rm -rf dist && pnpm install --frozen-lockfile && NODE_ENV=production vite build",
+    "deploy:cf": "pnpm build:cf && wrangler deploy"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1194.0",
@@ -108,7 +110,8 @@
     "tw-animate-css": "^1.5.0",
     "typescript": "5.9.3",
     "vite": "^8.4.4",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "wrangler": "4.177.0"
   },
   "packageManager": "pnpm@10.18.0"
 }
