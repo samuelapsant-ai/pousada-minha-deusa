@@ -169,12 +169,9 @@ function vitePluginPublicPlatformConfig(): Plugin {
 }
 
 export default defineConfig({
-  // Em producao (Cloudflare), apenas os plugins essenciais: os plugins internos
-  // da Manus (debug collector e config da plataforma) so fazem sentido no Preview.
-  plugins:
-    process.env.NODE_ENV === "production"
-      ? [react(), tailwindcss()]
-      : [vitePluginPublicPlatformConfig(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusDebugCollector()],
+  // Array literal obrigatorio: o Cloudflare (wrangler deploy) precisa ler/editar
+  // esta lista. O debug collector ja se desativa sozinho em NODE_ENV=production.
+  plugins: [vitePluginPublicPlatformConfig(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusDebugCollector()],
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "client", "src"),
