@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MapPin, Clock, CreditCard, ChevronRight, X, PawPrint, Car, Users, Baby, Play, ExternalLink } from "lucide-react";
+import { MapPin, Clock, CreditCard, ChevronRight, X, PawPrint, Car, Users, Baby, Play, ExternalLink, CalendarCheck } from "lucide-react";
 
 const WHATS = "5591984984520";
 const IG = "https://www.instagram.com/pousadaerestauranteminhadeusa/";
@@ -64,6 +64,31 @@ const faqs = [
 
 export default function Home() {
   const [lightbox, setLightbox] = useState<number | null>(null);
+  const [checkin, setCheckin] = useState("");
+  const [checkout, setCheckout] = useState("");
+  const [hospedes, setHospedes] = useState("2");
+  const [quarto, setQuarto] = useState("Quarto duplo (até 2 pessoas)");
+  const [reservaErro, setReservaErro] = useState("");
+
+  const fmtData = (v: string) => {
+    if (!v) return "";
+    const [a, m, d] = v.split("-");
+    return `${d}/${m}/${a}`;
+  };
+
+  const montarReserva = () => {
+    if (!checkin || !checkout) {
+      setReservaErro("Escolha a data de chegada e a de saída para montar sua reserva.");
+      return;
+    }
+    if (checkout <= checkin) {
+      setReservaErro("A saída precisa ser depois da chegada. Confira as datas.");
+      return;
+    }
+    setReservaErro("");
+    const msg = `Olá! Quero reservar na Pousada Minha Deusa.\nChegada: ${fmtData(checkin)}\nSaída: ${fmtData(checkout)}\nHóspedes: ${hospedes}\nQuarto: ${quarto}\nPodem me passar disponibilidade e valores?`;
+    window.open(wa(msg), "_blank", "noopener,noreferrer");
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setLightbox(null); };
@@ -84,6 +109,7 @@ export default function Home() {
             </span>
           </a>
           <nav aria-label="Principal" className="hidden md:flex items-center gap-6 text-sm font-semibold">
+            <a href="#reserva" className="min-h-[44px] flex items-center gap-1.5 font-bold text-[#0f7a3d] hover:text-[#0b5e2e]"><CalendarCheck className="h-4 w-4" aria-hidden="true" /> Monte sua reserva</a>
             <a href="#quartos" className="min-h-[44px] flex items-center hover:text-[#0e6e87]">Quartos</a>
             <a href="#piscina" className="min-h-[44px] flex items-center hover:text-[#0e6e87]">Piscina</a>
             <a href="#fotos" className="min-h-[44px] flex items-center hover:text-[#0e6e87]">Fotos</a>
@@ -98,6 +124,7 @@ export default function Home() {
         </div>
         <nav aria-label="Navegação rápida" className="md:hidden border-t border-[#ece3cb]">
           <div className="flex gap-1 overflow-x-auto px-3 py-1.5 text-sm font-bold whitespace-nowrap">
+            <a href="#reserva" className="min-h-[44px] inline-flex items-center gap-1.5 px-3 rounded-full bg-[#0f7a3d] text-white"><CalendarCheck className="h-4 w-4" aria-hidden="true" /> Monte sua reserva</a>
             <a href="#quartos" className="min-h-[44px] inline-flex items-center px-3 rounded-full hover:bg-[#fdf3d8]">Quartos</a>
             <a href="#piscina" className="min-h-[44px] inline-flex items-center px-3 rounded-full hover:bg-[#fdf3d8]">Piscina</a>
             <a href="#fotos" className="min-h-[44px] inline-flex items-center px-3 rounded-full hover:bg-[#fdf3d8]">Fotos</a>
@@ -118,7 +145,7 @@ export default function Home() {
               <p className="mt-4 text-lg text-[#5c5548] max-w-xl">Pousada com piscina em Salinópolis, a 15 minutos a pé da Praia do Atalaia. Quartos duplo e quádruplo com ar-condicionado, estacionamento grátis e atendimento familiar.</p>
               <p className="mt-3 text-sm font-semibold text-[#5c5548]">Nota 8,3 de 10 no Booking.com, com 51 avaliações de hóspedes.</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <a href={wa("Olá! Quero reservar na Pousada Minha Deusa. Podem me passar disponibilidade e valores?")} target="_blank" rel="noreferrer" className="min-h-[48px] inline-flex items-center gap-2 rounded-full bg-[#0f7a3d] px-6 font-bold text-white text-base hover:bg-[#0b5e2e]"><WhatsIcon className="h-6 w-6" /> Reservar pelo WhatsApp</a>
+                <a href="#reserva" className="min-h-[48px] inline-flex items-center gap-2 rounded-full bg-[#0f7a3d] px-6 font-bold text-white text-base hover:bg-[#0b5e2e]"><CalendarCheck className="h-6 w-6" aria-hidden="true" /> Monte sua reserva</a>
                 <a href="#quartos" className="min-h-[48px] inline-flex items-center gap-2 rounded-full border-2 border-[#2b2620] px-6 font-bold hover:bg-[#fdf3d8]">Ver os quartos <ChevronRight className="h-5 w-5" aria-hidden="true" /></a>
               </div>
               <a href="#instagram" className="mt-5 flex items-center gap-3 rounded-md border-2 border-[#dfa93c] bg-[#fdf3d8] px-4 py-3 max-w-xl hover:bg-[#fbeec4]">
@@ -134,6 +161,46 @@ export default function Home() {
               <img src="/images/piscina-entrada.webp" alt="Piscina da Pousada Minha Deusa com palmeiras e céu azul em Salinópolis" width="1080" height="567" fetchPriority="high" className="w-full h-[300px] sm:h-[380px] object-cover rounded-md" />
               <figcaption className="mt-2 text-sm text-[#6f6a5e]">Nossa piscina com palmeiras — foto real, publicada no Instagram da pousada.</figcaption>
             </figure>
+          </div>
+        </section>
+
+        {/* 1b. Monte sua reserva */}
+        <section id="reserva" className="mx-auto max-w-7xl px-4 sm:px-6 pt-12 sm:pt-16 scroll-mt-28 md:scroll-mt-20">
+          <div className="rounded-md border-2 border-[#0f7a3d] bg-white p-5 sm:p-8">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold flex items-center gap-3"><CalendarCheck className="h-8 w-8 shrink-0 text-[#0f7a3d]" aria-hidden="true" /> Monte sua reserva</h2>
+            <p className="mt-3 text-[#5c5548] max-w-2xl">Escolha as datas, quantas pessoas vêm e o quarto. A gente monta a mensagem prontinha e você confirma direto no nosso WhatsApp — sem cadastro e sem pagar nada agora.</p>
+            <form className="mt-6 grid grid-cols-12 gap-4" onSubmit={(e) => { e.preventDefault(); montarReserva(); }}>
+              <div className="col-span-6 md:col-span-3">
+                <label htmlFor="res-checkin" className="block font-bold mb-1.5">Chegada</label>
+                <input id="res-checkin" type="date" required value={checkin} onChange={(e) => setCheckin(e.target.value)} className="w-full min-h-[48px] rounded-md border-2 border-[#ece3cb] px-3 font-semibold focus-visible:outline-[3px] focus-visible:outline-[#0f7a3d]" />
+              </div>
+              <div className="col-span-6 md:col-span-3">
+                <label htmlFor="res-checkout" className="block font-bold mb-1.5">Saída</label>
+                <input id="res-checkout" type="date" required value={checkout} onChange={(e) => setCheckout(e.target.value)} className="w-full min-h-[48px] rounded-md border-2 border-[#ece3cb] px-3 font-semibold focus-visible:outline-[3px] focus-visible:outline-[#0f7a3d]" />
+              </div>
+              <div className="col-span-6 md:col-span-3">
+                <label htmlFor="res-hospedes" className="block font-bold mb-1.5">Hóspedes</label>
+                <select id="res-hospedes" value={hospedes} onChange={(e) => setHospedes(e.target.value)} className="w-full min-h-[48px] rounded-md border-2 border-[#ece3cb] px-3 font-semibold bg-white focus-visible:outline-[3px] focus-visible:outline-[#0f7a3d]">
+                  <option value="1">1 pessoa</option>
+                  <option value="2">2 pessoas</option>
+                  <option value="3">3 pessoas</option>
+                  <option value="4">4 pessoas</option>
+                </select>
+              </div>
+              <div className="col-span-6 md:col-span-3">
+                <label htmlFor="res-quarto" className="block font-bold mb-1.5">Quarto</label>
+                <select id="res-quarto" value={quarto} onChange={(e) => setQuarto(e.target.value)} className="w-full min-h-[48px] rounded-md border-2 border-[#ece3cb] px-3 font-semibold bg-white focus-visible:outline-[3px] focus-visible:outline-[#0f7a3d]">
+                  <option>Quarto duplo (até 2 pessoas)</option>
+                  <option>Quarto quádruplo (até 4 pessoas)</option>
+                  <option>Ainda não sei — preciso de ajuda</option>
+                </select>
+              </div>
+              <div className="col-span-12 flex flex-wrap items-center gap-3">
+                <button type="submit" className="min-h-[52px] inline-flex items-center gap-2 rounded-full bg-[#0f7a3d] px-7 font-bold text-white text-base hover:bg-[#0b5e2e] focus-visible:outline-[3px]"><WhatsIcon className="h-6 w-6" /> Enviar minha reserva no WhatsApp</button>
+                <p className="text-sm text-[#5c5548]">Check-in a partir das 13h · check-out até as 11h. Respondemos pelo WhatsApp (91) 98498-4520.</p>
+              </div>
+              {reservaErro && <p role="alert" className="col-span-12 font-bold text-[#b3261e]">{reservaErro}</p>}
+            </form>
           </div>
         </section>
 
