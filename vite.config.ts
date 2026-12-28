@@ -169,7 +169,12 @@ function vitePluginPublicPlatformConfig(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [vitePluginPublicPlatformConfig(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusDebugCollector()],
+  // Em producao (Cloudflare), apenas os plugins essenciais: os plugins internos
+  // da Manus (debug collector e config da plataforma) so fazem sentido no Preview.
+  plugins:
+    process.env.NODE_ENV === "production"
+      ? [react(), tailwindcss()]
+      : [vitePluginPublicPlatformConfig(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusDebugCollector()],
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "client", "src"),
@@ -183,6 +188,13 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        entryFileNames: "assets/[name]-[hash].js",
+        chunkFileNames: "assets/[name]-[hash].js",
+        assetFileNames: "assets/[name]-[hash][extname]",
+      },
+    },
   },
   server: {
     host: true,
