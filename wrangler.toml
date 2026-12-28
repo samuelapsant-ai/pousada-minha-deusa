@@ -1,6 +1,9 @@
 name = "pousada-minha-deusa"
 compatibility_date = "2026-12-28"
 
+[build]
+command = "pnpm install --frozen-lockfile && pnpm build:static"
+
 [assets]
 directory = "./dist/public"
 not_found_handling = "single-page-application"
