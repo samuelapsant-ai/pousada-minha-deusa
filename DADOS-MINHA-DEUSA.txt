@@ -13,3 +13,20 @@ Logo: foto de perfil Instagram via CDN scontent.fbel10-1.fna.fbcdn.net (curl dir
 Novo design (prompt do Samuel): azul-piscina #1593B5, branco quente #FFFDF6, amarelo-areia #DFA93C, verde-folha #2E4B3F, grafite #2B2620. Fontes Lora + Archivo. Sem cards iguais de icone, sem degradê roxo/azul, sem frases cliche.
 Numeros corrigidos verificados (fonte oficial): Midas (91)99201-8905, Menina da Praia (91)98824-8983, Kyoto (91)99322-6672, Casemirao (91)98712-8852 (Linktree), Biruta (91)98106-4292, Pe na Areia (91)98912-4139, Morena (91)98531-0966, Miami (91)98845-7539, Pampulha (91)98013-7583, Verde Mar (91)99132-2932, Resto do Atlantico (91)98035-7001, Garden Ville (91)98215-0807, Recanto do Sal (91)99991-9194
 Projeto webdev: /home/ubuntu/minhadeusa (nome minhadeusa), preview porta 3000
+
+INSTAGRAM - posts e reels reais (obtidos 2026-12-28 via fetch publico):
+Perfil: https://www.instagram.com/pousadaerestauranteminhadeusa/
+Post Reveillon (25 dez 2026, praia Atalaia, suites/piscina/ar/estacionamento): https://www.instagram.com/p/DhYvdnGKgU2/
+Post verao (10 jul 2026): https://www.instagram.com/p/DanUy1kEcFH/
+Post verao 2026 (2 jul 2026, carrossel: piscina por do sol, quartos, praia Atalaia; bio diz 1km): https://www.instagram.com/p/DaTvhE_KkR0/
+Video Barraca Minha Deusa 30 anos (6 dez 2025): https://www.instagram.com/p/DR8hUPajL3R/
+Reel 14 jul 2026: https://www.instagram.com/reel/Daxs3GpRe_D/
+Reel 10 jul 2026: https://www.instagram.com/reel/Dan2QNoKukY/
+Reel 10 jul 2026: https://www.instagram.com/reel/Danf0tIA_dS/
+Reel 27 out 2025: https://www.instagram.com/reel/DQT8eDOAPTz/
+Foto 25 out 2025: https://www.instagram.com/p/DQPxbuiAUY6/
+Video 14 ago 2025: https://www.instagram.com/reel/DNVi2P4us9U/
+Bio IG: "Onde o descanso encontra o mar / A 1km da Praia / Perfeito para casais, amigos e familias"
+Seguidores IG: 1.538 (fetch perfil)
+CLOUDFLARE: projeto Worker pousada-minha-deusa Ready 100% (commits ate 2010759). URL publica correta e workers.dev de Production (com nome da conta no meio). pages.dev antigo e projeto separado - ignorar.
+Ultimo push: 2010759 plugins literal. Build local gera 16 arquivos, sem _redirects, com api/platform/config.js (0.17kB inofensivo).

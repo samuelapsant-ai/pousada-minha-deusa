@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MapPin, Clock, CreditCard, ChevronRight, X, PawPrint, Car, Users, Baby } from "lucide-react";
+import { MapPin, Clock, CreditCard, ChevronRight, X, PawPrint, Car, Users, Baby, Play, ExternalLink } from "lucide-react";
 
 const WHATS = "5591984984520";
 const IG = "https://www.instagram.com/pousadaerestauranteminhadeusa/";
@@ -34,7 +34,21 @@ const gallery = [
   { src: "/images/piscina-hero.webp", alt: "Piscina ao ar livre da Pousada Minha Deusa, com mesas e cadeiras à beira da piscina", w: 1200, h: 630 },
   { src: "/images/piscina-2.webp", alt: "Área da piscina da pousada em Salinópolis", w: 576, h: 768 },
   { src: "/images/quarto-1.webp", alt: "Quarto da Pousada Minha Deusa com cama, frigobar e ar-condicionado", w: 576, h: 768 },
+  { src: "/images/ig-quarto.webp", alt: "Cama de casal preparada em quarto da Pousada Minha Deusa, foto publicada no Instagram da pousada", w: 480, h: 640 },
   { src: "/images/piscina-1.webp", alt: "Piscina da Pousada Minha Deusa vista das mesas", w: 375, h: 500 },
+];
+
+const igPosts = [
+  { img: "/images/ig-reveillon.webp", w: 800, h: 800, alt: "Arte publicada no Instagram da Pousada Minha Deusa sobre o Réveillon em Salinópolis, com foto da piscina e dos quartos", titulo: "Réveillon em Salinópolis", texto: "Suítes, piscina, ar-condicionado e estacionamento na Praia do Atalaia.", url: "https://www.instagram.com/p/DhYvdnGKgU2/" },
+  { img: "/images/ig-verao.webp", w: 800, h: 800, alt: "Arte publicada no Instagram da Pousada Minha Deusa sobre o verão na Praia do Atalaia, com fotos da piscina e dos quartos", titulo: "Verão na Praia do Atalaia", texto: "Piscina iluminada, quartos para casal e família — direto do nosso Instagram.", url: "https://www.instagram.com/p/DaTvhE_KkR0/" },
+];
+
+const igVideos = [
+  { rotulo: "Vídeo · 14 jul. 2026", url: "https://www.instagram.com/reel/Daxs3GpRe_D/" },
+  { rotulo: "Vídeo · 10 jul. 2026", url: "https://www.instagram.com/reel/Dan2QNoKukY/" },
+  { rotulo: "Vídeo · 10 jul. 2026", url: "https://www.instagram.com/reel/Danf0tIA_dS/" },
+  { rotulo: "Vídeo · 27 out. 2025", url: "https://www.instagram.com/reel/DQT8eDOAPTz/" },
+  { rotulo: "Vídeo · 14 ago. 2025", url: "https://www.instagram.com/reel/DNVi2P4us9U/" },
 ];
 
 const faqs = [
@@ -62,8 +76,9 @@ export default function Home() {
       <header className="sticky top-0 z-40 bg-[#fffdf6] border-b border-[#ece3cb]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <a href="#inicio" className="flex items-center gap-3 min-h-[44px]">
+            <img src="/images/logo-minha-deusa.webp" alt="Logo da Pousada Minha Deusa" width="150" height="150" className="h-11 w-11 rounded-full object-cover border border-[#ece3cb]" />
             <span className="leading-tight">
-              <span className="block font-display font-bold text-lg">Minha Deusa</span>
+              <span className="block font-display font-bold text-base sm:text-lg whitespace-nowrap">Minha Deusa</span>
               <span className="block text-[11px] font-semibold tracking-wide text-[#6b5d2e] uppercase">Salinópolis · PA</span>
             </span>
           </a>
@@ -71,6 +86,7 @@ export default function Home() {
             <a href="#quartos" className="min-h-[44px] flex items-center hover:text-[#0e6e87]">Quartos</a>
             <a href="#piscina" className="min-h-[44px] flex items-center hover:text-[#0e6e87]">Piscina</a>
             <a href="#fotos" className="min-h-[44px] flex items-center hover:text-[#0e6e87]">Fotos</a>
+            <a href="#instagram" className="min-h-[44px] flex items-center hover:text-[#0e6e87]">Instagram</a>
             <a href="#localizacao" className="min-h-[44px] flex items-center hover:text-[#0e6e87]">Localização</a>
             <a href="#perguntas" className="min-h-[44px] flex items-center hover:text-[#0e6e87]">Perguntas frequentes</a>
           </nav>
@@ -79,6 +95,16 @@ export default function Home() {
             <a href={wa("Olá! Vim pelo site da Pousada Minha Deusa e quero informações sobre reservas")} target="_blank" rel="noreferrer" className="min-h-[44px] inline-flex items-center gap-2 rounded-full bg-[#0f7a3d] px-4 font-bold text-white hover:bg-[#0b5e2e]"><WhatsIcon className="h-5 w-5" /><span className="hidden sm:inline">Reservar pelo WhatsApp</span><span className="sm:hidden">Reservar</span></a>
           </div>
         </div>
+        <nav aria-label="Navegação rápida" className="md:hidden border-t border-[#ece3cb]">
+          <div className="flex gap-1 overflow-x-auto px-3 py-1.5 text-sm font-bold whitespace-nowrap">
+            <a href="#quartos" className="min-h-[44px] inline-flex items-center px-3 rounded-full hover:bg-[#fdf3d8]">Quartos</a>
+            <a href="#piscina" className="min-h-[44px] inline-flex items-center px-3 rounded-full hover:bg-[#fdf3d8]">Piscina</a>
+            <a href="#fotos" className="min-h-[44px] inline-flex items-center px-3 rounded-full hover:bg-[#fdf3d8]">Fotos</a>
+            <a href="#instagram" className="min-h-[44px] inline-flex items-center gap-1.5 px-3 rounded-full bg-[#fdf3d8] text-[#8a5a00]"><InstaIcon className="h-4 w-4" /> Instagram</a>
+            <a href="#localizacao" className="min-h-[44px] inline-flex items-center px-3 rounded-full hover:bg-[#fdf3d8]">Localização</a>
+            <a href="#perguntas" className="min-h-[44px] inline-flex items-center px-3 rounded-full hover:bg-[#fdf3d8]">Perguntas</a>
+          </div>
+        </nav>
       </header>
 
       <main>
@@ -94,6 +120,14 @@ export default function Home() {
                 <a href={wa("Olá! Quero reservar na Pousada Minha Deusa. Podem me passar disponibilidade e valores?")} target="_blank" rel="noreferrer" className="min-h-[48px] inline-flex items-center gap-2 rounded-full bg-[#0f7a3d] px-6 font-bold text-white text-base hover:bg-[#0b5e2e]"><WhatsIcon className="h-6 w-6" /> Reservar pelo WhatsApp</a>
                 <a href="#quartos" className="min-h-[48px] inline-flex items-center gap-2 rounded-full border-2 border-[#2b2620] px-6 font-bold hover:bg-[#fdf3d8]">Ver os quartos <ChevronRight className="h-5 w-5" aria-hidden="true" /></a>
               </div>
+              <a href="#instagram" className="mt-5 flex items-center gap-3 rounded-md border-2 border-[#dfa93c] bg-[#fdf3d8] px-4 py-3 max-w-xl hover:bg-[#fbeec4]">
+                <img src="/images/logo-minha-deusa.webp" alt="" width="150" height="150" className="h-12 w-12 rounded-full object-cover shrink-0" />
+                <span className="min-w-0">
+                  <span className="block font-bold break-all leading-snug">@pousadaerestauranteminhadeusa</span>
+                  <span className="block text-sm text-[#5c5548]">Fotos e vídeos reais da pousada — toque para ver</span>
+                </span>
+                <InstaIcon className="h-7 w-7 shrink-0 ml-auto" />
+              </a>
             </div>
             <figure className="col-span-12 lg:col-span-5">
               <img src="/images/piscina-hero.webp" alt="Piscina ao ar livre da Pousada Minha Deusa, com mesas e cadeiras vermelhas à beira da piscina" width="1200" height="630" fetchPriority="high" className="w-full h-[300px] sm:h-[380px] object-cover rounded-md" />
@@ -181,6 +215,52 @@ export default function Home() {
             </div>
             <div className="col-span-12 lg:col-span-7">
               <iframe title="Mapa da Pousada Minha Deusa, Vale do Sal II, Salinópolis-PA" src="https://www.google.com/maps?q=Pousada+Minha+Deusa,+Vale+do+Sal+II,+Salin%C3%B3polis+-+PA&output=embed" className="w-full h-[360px] rounded-md border border-[#ece3cb]" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+            </div>
+          </div>
+        </section>
+
+        {/* 4b. Instagram: posts e vídeos reais, sem pesar a página */}
+        <section id="instagram" className="mt-16 sm:mt-24 bg-[#2b2620] text-white scroll-mt-28 md:scroll-mt-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-20">
+            <div className="flex flex-wrap items-center gap-4">
+              <img src="/images/logo-minha-deusa.webp" alt="Logo da Pousada Minha Deusa" width="150" height="150" loading="lazy" className="h-16 w-16 rounded-full object-cover border-2 border-[#f4c95d]" />
+              <div>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold">Veja a pousada no Instagram</h2>
+                <p className="mt-1 text-white/75 font-semibold">@pousadaerestauranteminhadeusa · fotos e vídeos de verdade, publicados pela pousada</p>
+              </div>
+              <a href={IG} target="_blank" rel="noreferrer" className="min-h-[48px] inline-flex items-center gap-2 rounded-full bg-[#f4c95d] px-6 font-bold text-[#2b2620] hover:bg-[#dfa93c]"><InstaIcon className="h-6 w-6" /> Seguir no Instagram</a>
+            </div>
+
+            <div className="mt-10 grid grid-cols-12 gap-4 sm:gap-6">
+              {igPosts.map(p => (
+                <a key={p.url} href={p.url} target="_blank" rel="noreferrer" aria-label={`${p.titulo} — ver no Instagram (abre em nova aba)`} className="col-span-12 md:col-span-6 group rounded-md overflow-hidden bg-white text-[#2b2620] focus-visible:outline-[3px]">
+                  <img src={p.img} alt={p.alt} width={p.w} height={p.h} loading="lazy" className="w-full aspect-square object-cover group-hover:opacity-90" />
+                  <span className="flex items-start gap-3 px-5 py-4">
+                    <span className="min-w-0">
+                      <span className="block font-display text-xl font-bold">{p.titulo}</span>
+                      <span className="block mt-1 text-[#5c5548]">{p.texto}</span>
+                      <span className="mt-3 min-h-[44px] inline-flex items-center gap-2 font-bold text-[#0e6e87]">Ver no Instagram <ExternalLink className="h-5 w-5" aria-hidden="true" /></span>
+                    </span>
+                  </span>
+                </a>
+              ))}
+            </div>
+
+            <h3 className="font-display text-2xl font-bold mt-12">Vídeos no Instagram</h3>
+            <p className="mt-2 text-white/75">Toque em um vídeo para assistir no Instagram.</p>
+            <div className="mt-6 grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+              {igVideos.map(v => (
+                <a key={v.url} href={v.url} target="_blank" rel="noreferrer" aria-label={`${v.rotulo} — assistir no Instagram (abre em nova aba)`} className="rounded-md bg-white/10 border border-white/15 px-4 py-5 hover:bg-white/20 focus-visible:outline-[3px]">
+                  <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#f4c95d] text-[#2b2620]"><Play className="h-7 w-7 ml-0.5" aria-hidden="true" /></span>
+                  <span className="mt-3 block text-center font-bold">{v.rotulo}</span>
+                  <span className="mt-1 block text-center text-sm text-white/70">Assistir no Instagram</span>
+                </a>
+              ))}
+            </div>
+
+            <div className="mt-10 flex flex-wrap gap-3">
+              <a href={IG} target="_blank" rel="noreferrer" className="min-h-[48px] inline-flex items-center gap-2 rounded-full bg-[#f4c95d] px-6 font-bold text-[#2b2620] hover:bg-[#dfa93c]"><InstaIcon className="h-6 w-6" /> Ver tudo no Instagram</a>
+              <a href={wa("Olá! Vi as fotos e vídeos no Instagram e quero informações sobre reservas na Pousada Minha Deusa")} target="_blank" rel="noreferrer" className="min-h-[48px] inline-flex items-center gap-2 rounded-full bg-[#0f7a3d] px-6 font-bold text-white hover:bg-[#0b5e2e]"><WhatsIcon className="h-6 w-6" /> Reservar pelo WhatsApp</a>
             </div>
           </div>
         </section>
