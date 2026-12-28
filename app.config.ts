@@ -1,1 +1,1 @@
-export default { logoUrl: "./client/public/images/piscina-hero.webp" }
+export default { logoUrl: "./client/public/images/logo-minha-deusa.webp" }
