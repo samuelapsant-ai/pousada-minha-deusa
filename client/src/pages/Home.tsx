@@ -31,11 +31,12 @@ function InstaIcon({ className = "h-5 w-5" }: { className?: string }) {
 }
 
 const gallery = [
-  { src: "/images/piscina-hero.webp", alt: "Piscina ao ar livre da Pousada Minha Deusa, com mesas e cadeiras à beira da piscina", w: 1200, h: 630 },
-  { src: "/images/piscina-2.webp", alt: "Área da piscina da pousada em Salinópolis", w: 576, h: 768 },
-  { src: "/images/quarto-1.webp", alt: "Quarto da Pousada Minha Deusa com cama, frigobar e ar-condicionado", w: 576, h: 768 },
+  { src: "/images/piscina-entrada.webp", alt: "Piscina da Pousada Minha Deusa com palmeiras e céu azul em Salinópolis", w: 1080, h: 567 },
+  { src: "/images/piscina-area.webp", alt: "Área da piscina da Pousada Minha Deusa, com mesas e guarda-sóis", w: 530, h: 748 },
+  { src: "/images/ig-piscina-palmeiras.webp", alt: "Palmeira e guarda-sóis à beira da piscina da Pousada Minha Deusa, foto do Instagram da pousada", w: 480, h: 639 },
+  { src: "/images/quarto-duplo.webp", alt: "Quarto duplo da Pousada Minha Deusa com cama de casal", w: 391, h: 480 },
   { src: "/images/ig-quarto.webp", alt: "Cama de casal preparada em quarto da Pousada Minha Deusa, foto publicada no Instagram da pousada", w: 480, h: 640 },
-  { src: "/images/piscina-1.webp", alt: "Piscina da Pousada Minha Deusa vista das mesas", w: 375, h: 500 },
+  { src: "/images/praia-por-do-sol.webp", alt: "Pôr do sol na Praia do Atalaia, perto da Pousada Minha Deusa em Salinópolis", w: 639, h: 639 },
 ];
 
 const igPosts = [
@@ -130,8 +131,8 @@ export default function Home() {
               </a>
             </div>
             <figure className="col-span-12 lg:col-span-5">
-              <img src="/images/piscina-hero.webp" alt="Piscina ao ar livre da Pousada Minha Deusa, com mesas e cadeiras vermelhas à beira da piscina" width="1200" height="630" fetchPriority="high" className="w-full h-[300px] sm:h-[380px] object-cover rounded-md" />
-              <figcaption className="mt-2 text-sm text-[#6f6a5e]">Nossa piscina, do jeito que os hóspedes fotografam.</figcaption>
+              <img src="/images/piscina-entrada.webp" alt="Piscina da Pousada Minha Deusa com palmeiras e céu azul em Salinópolis" width="1080" height="567" fetchPriority="high" className="w-full h-[300px] sm:h-[380px] object-cover rounded-md" />
+              <figcaption className="mt-2 text-sm text-[#6f6a5e]">Nossa piscina com palmeiras — foto real, publicada no Instagram da pousada.</figcaption>
             </figure>
           </div>
         </section>
@@ -143,7 +144,7 @@ export default function Home() {
 
           <div className="mt-8 grid grid-cols-12 gap-4 sm:gap-6">
             <article className="col-span-12 md:col-span-6 border-t-4 border-[#dfa93c] pt-5">
-              <img src="/images/quarto-1.webp" alt="Quarto duplo da Pousada Minha Deusa com cama de casal e frigobar" width="576" height="768" loading="lazy" className="w-full h-72 object-cover rounded-md" />
+              <img src="/images/quarto-duplo.webp" alt="Quarto duplo da Pousada Minha Deusa com cama de casal" width="391" height="480" loading="lazy" className="w-full h-72 object-cover rounded-md" />
               <h3 className="font-display text-2xl font-bold mt-5">Quarto duplo</h3>
               <p className="mt-1 font-semibold text-[#0e6e87] flex items-center gap-2"><Users className="h-4 w-4" aria-hidden="true" /> Até 2 pessoas · 1 cama de casal</p>
               <ul className="mt-3 space-y-1.5 text-[#5c5548]">
@@ -183,7 +184,7 @@ export default function Home() {
               </ul>
             </div>
             <figure className="col-span-12 lg:col-span-5">
-              <img src="/images/piscina-2.webp" alt="Piscina da Pousada Minha Deusa em Salinópolis, com mesas à beira da piscina" width="576" height="768" loading="lazy" className="w-full max-w-sm lg:ml-auto aspect-[3/4] object-cover rounded-md" />
+              <img src="/images/piscina-area.webp" alt="Área da piscina da Pousada Minha Deusa, com mesas e guarda-sóis" width="530" height="748" loading="lazy" className="w-full max-w-sm lg:ml-auto aspect-[3/4] object-cover rounded-md" />
             </figure>
           </div>
         </section>
