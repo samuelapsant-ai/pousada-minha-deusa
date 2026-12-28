@@ -4,7 +4,7 @@ compatibility_date = "2026-12-28"
 [build]
 # Limpa qualquer dist restaurado do cache do Cloudflare antes de gerar um novo,
 # para nunca reaproveitar assets de builds antigos (ex.: _redirects removido).
-command = "rm -rf dist && pnpm install --frozen-lockfile && pnpm build:static && echo BUILD_OK_$(date +%s) && ls dist/public"
+command = "rm -rf dist && pnpm install --frozen-lockfile && NODE_ENV=production pnpm build:static && echo BUILD_OK_$(date +%s) && find dist/public -type f | sort"
 
 [assets]
 directory = "./dist/public"
